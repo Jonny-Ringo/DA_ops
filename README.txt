@@ -170,6 +170,11 @@ in the HTML at build time. It also generates robots.txt and sitemap.xml.
 The preferred search address is https://daops.net/. Analytics stays noindex.
 The official X profile is https://x.com/DA_Ops1.
 
+public/llms.txt provides an AI-readable overview at https://daops.net/llms.txt.
+Vite copies it unchanged into dist, and the Arweave uploader allows it too.
+Keep its service descriptions, offer, contact details, and links aligned with
+the public pages when updating site content.
+
 The preview image is checked in at public/brand/social-preview.png. Regenerate
 it with npm run social:image after installing Playwright Chromium. This is a
 local design step, not required for hosting builds. npm run test:seo validates

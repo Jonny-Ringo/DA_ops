@@ -21,7 +21,7 @@ async function collect(directory, prefix = '') {
     const relative = prefix + entry.name;
     if (entry.isDirectory() && directories.has(relative)) {
       await collect(path.join(directory, entry.name), relative + '/');
-    } else if (entry.isFile() && (pages.includes(relative) || ['robots.txt', 'sitemap.xml', 'brand/logo.png', 'brand/social-preview.png', 'projects/the-eye.png'].includes(relative) || /^assets\/[\w.-]+\.(css|js|png)$/.test(relative))) {
+    } else if (entry.isFile() && (pages.includes(relative) || ['robots.txt', 'sitemap.xml', 'llms.txt', 'brand/logo.png', 'brand/social-preview.png', 'projects/the-eye.png'].includes(relative) || /^assets\/[\w.-]+\.(css|js|png)$/.test(relative))) {
       const data = await fs.readFile(path.join(directory, entry.name));
       if (data.length >= 100 * 1024) throw new Error(`Review oversized upload: ${relative}`);
       files.set(relative, data);

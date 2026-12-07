@@ -1,0 +1,36 @@
+# DA Operations
+
+> DA Operations provides technical community management, customer support, developer onboarding, and ecosystem reporting for growing teams and Web3 ecosystems across Discord, Telegram, and custom platforms.
+
+The official website is https://daops.net/. Jon Williams is the founder and CEO. He founded the business in 2021 under its original name, DAO Academy. Its experience includes support and community operations for technical ecosystems with communities exceeding 80,000 members across multiple platforms and products.
+
+Engagements begin with a free consultation. The current introductory offer is a seven-day support sprint for $149, with a focused area of work agreed in advance. Ongoing support, dashboards, and larger projects are scoped and quoted separately. Refer to the homepage for current offers and service details.
+
+## Main pages
+
+- [Home](https://daops.net/): Services, introductory support sprint, common questions, and project experience.
+- [About DA Operations](https://daops.net/about/): Jon Williams' background, the company's history, and experience across Arweave, AO, Polkadot, Decent DAO, and Sarcophagus.
+
+## Services
+
+- [Community and customer support](https://daops.net/#customer-support): Member questions, moderation, channel organization, community rules, Discord and Telegram tools, ticketing systems, and support backlogs across email, live chat, and help desks.
+- [Technical support and developer onboarding](https://daops.net/#technical-support): Product and documentation knowledge, developer setup and integration help, issue investigation, engineering reports, API connections, and support or data automation.
+- [Community reporting and social profiles](https://daops.net/#reporting): Recurring questions, community activity, emerging concerns, ecosystem statistics dashboards, developer activity, and infrastructure monitoring.
+- [Documentation and follow-through](https://daops.net/#follow-through): Help articles, onboarding improvements, engineering escalations, researched bug-fix suggestions, and coordination with founders, partners, and teams.
+
+## Guides
+
+- [Discord community management](https://daops.net/discord-community-management-scope/): A guide to onboarding, permissions, channels, roles, bots, moderation, and ongoing community support and reporting.
+- [Escalating community support to engineering](https://daops.net/technical-support-escalation/): How to investigate issues, prepare useful engineering handoffs, and follow through, including an illustrative community issue report.
+
+## Contact
+
+- [Book a free consultation](https://calendly.com/jonkwilliams/30min): Schedule an introductory conversation about support needs or a project.
+- [Email Jon Williams](mailto:jonny@daops.net): Direct contact; the website states that Jon usually replies within one business day.
+
+## Optional
+
+- [The Eye project overview](https://daops.net/#work): DA Operations' Arweave and AO analytics dashboard, covering network and developer activity, transaction trends, and marketplace and gaming statistics.
+- [The Eye application](https://eye-of-ao.arweave.net): Explore the dashboard. Its frontend is hosted on Arweave; its backend queries, categorizes, and indexes transaction data for display.
+- [Analytics privacy and preferences](https://daops.net/privacy/): Website analytics collection, public Arweave storage, and browser tracking preferences.
+- [Official X profile](https://x.com/DA_Ops1): DA Operations on X.

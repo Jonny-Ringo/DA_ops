@@ -1,0 +1,7 @@
+{
+  "files": ["index.html", "*/index.html"],
+  "exclude": ["dist/**", "community-management/**", "audit/**", "test-results/**", "playwright-report/**"],
+  "insertBefore": "</body>",
+  "commentSyntax": "html",
+  "cspChecked": true
+}

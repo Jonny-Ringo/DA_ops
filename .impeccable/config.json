@@ -1,0 +1,37 @@
+{
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "index.html",
+          "src/styles/styles.css"
+        ],
+        "createdAt": "2026-12-09T17:59:44.442Z",
+        "reason": "Agent: preserve the established Inter typeface during this scoped polish; existing HTML and CSS use it."
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-09T17:59:44.495Z",
+        "reason": "Agent: preserve the existing project logo strip behavior during visual polish; responsive and reduced-motion browser tests pass."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-09T17:59:44.545Z",
+        "reason": "Agent: the detector omits responsive clamp headings; the rendered desktop title and section headings are 64px and 36px, with 16px body text."
+      }
+    ]
+  }
+}

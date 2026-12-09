@@ -10,15 +10,24 @@
 
 html {
     scroll-behavior: smooth;
+    color-scheme: dark;
+    scrollbar-color: var(--color-border) var(--color-bg);
 }
 
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    line-height: 1.6;
-    color: #e6edf3;
-    background: #0d1117;
+    line-height: 1.7;
+    color: var(--color-text);
+    background: var(--color-bg);
     overflow-x: hidden;
 }
+
+::selection {
+    color: var(--color-bg);
+    background: var(--color-primary);
+}
+
+h1, h2, h3 { text-wrap: balance; }
 
 img {
     max-width: 100%;
@@ -139,16 +148,16 @@ ul {
 
     --color-bg: #0d1117;
     --color-bg-surface: #161b22;
-    --color-bg-card: #1c2333;
+    --color-bg-card: #18222e;
     --color-bg-card-hover: #21283a;
     --color-bg-accent: #0e1c2a;
 
     --color-text: #e6edf3;
-    --color-text-secondary: #8b949e;
-    --color-text-muted: #8b949e;
+    --color-text-secondary: #aab8c7;
+    --color-text-muted: #98a7b7;
 
-    --color-border: #30363d;
-    --color-border-light: #21262d;
+    --color-border: #2d3b49;
+    --color-border-light: #24313e;
 
     --container-max: 1160px;
     --container-pad: 2rem;
@@ -245,12 +254,15 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 
 .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: var(--color-text-secondary);
     font-weight: 500;
     font-size: 0.9rem;
     padding: 0.375rem 0.75rem;
     border-radius: var(--radius-sm);
-    transition: all var(--transition);
+    transition: color var(--transition), background-color var(--transition);
     white-space: nowrap;
 }
 
@@ -268,14 +280,18 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 
 .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
     background: var(--color-primary);
     color: #0d1117;
     font-weight: 700;
-    font-size: 0.85rem;
+    font-size: 0.875rem;
     padding: 0.5rem 1.1rem;
     border-radius: var(--radius-sm);
     white-space: nowrap;
-    transition: all var(--transition);
+    transition: background-color var(--transition), transform var(--transition);
 }
 
 .nav-cta:hover {
@@ -324,13 +340,16 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
    ========================================== */
 
 .btn {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
     padding: 0.8rem 1.75rem;
     font-weight: 600;
-    font-size: 0.9375rem;
+    font-size: 1rem;
     border-radius: var(--radius-md);
     cursor: pointer;
-    transition: all var(--transition);
+    transition: color var(--transition), background-color var(--transition), border-color var(--transition), transform var(--transition);
     border: none;
     line-height: 1.4;
 }
@@ -342,8 +361,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 .btn-primary:hover {
     background: var(--color-primary-dark);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(77, 208, 225, 0.25);
+    transform: translateY(-1px);
 }
 
 .btn-ghost {
@@ -355,7 +373,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .btn-ghost:hover {
     color: var(--color-text);
     border-color: var(--color-text-secondary);
-    transform: translateY(-2px);
+    transform: translateY(-1px);
 }
 
 .btn-outline-primary {
@@ -366,8 +384,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 .btn-outline-primary:hover {
     background: var(--color-primary-dim);
-    transform: translateY(-2px);
+    transform: translateY(-1px);
 }
+
+.btn:active, .nav-cta:active { transform: translateY(0); }
 
 /* Legacy button classes (for any remaining references) */
 .btn-secondary { background: var(--color-primary); color: #0d1117; }
@@ -445,11 +465,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 .section-heading {
     font-size: clamp(1.6rem, 3vw, 2.25rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-weight: 600;
+    letter-spacing: -0.025em;
     color: var(--color-text);
     margin-bottom: 1.25rem;
-    line-height: 1.2;
+    line-height: 1.25;
 }
 
 .section-sub {
@@ -641,13 +661,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 .starting-offer {
     padding: 2rem;
-    background: var(--color-bg-card);
-    border: 1px solid var(--color-border);
+    background: #162733;
+    border: 1px solid #365564;
     border-radius: var(--radius-lg);
 }
 
-.starting-offer h3 { font-size: 1.25rem; }
+.starting-offer h3 { font-size: 1.375rem; font-weight: 600; line-height: 1.4; letter-spacing: -0.015em; }
 .starting-offer p { margin: 1rem 0 1.5rem; color: var(--color-text-secondary); }
+.starting-offer strong { color: var(--color-text); font-weight: 600; }
 .starting-offer .starting-price { color: var(--color-primary); font-weight: 600; }
 .engagement-grid { align-items: stretch; gap: 1.5rem; }
 .text-link { display: inline-block; color: var(--color-primary); text-decoration: underline; text-underline-offset: 4px; }
@@ -656,16 +677,18 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .experience { padding-bottom: 1.5rem; }
 .final-cta .section-sub { margin: 0 auto 2.5rem; }
 
-.project-entry { padding: 3rem 0; }
-.project-entry .starting-offer { padding: 1.5rem; }
-.project-entry .starting-offer p { margin: 0.75rem 0 1rem; }
+.project-entry { padding: 4.5rem 0; }
+.project-entry .starting-offer { padding: 2rem; }
+.project-entry .starting-offer p { margin: 1rem 0 1.25rem; }
+.project-entry .starting-offer .email-alternative { margin-bottom: 0; }
 .task-examples { list-style: disc; padding-left: 1.2rem; margin: 1.25rem 0; color: var(--color-text-secondary); }
-.task-examples li { margin-bottom: 0.75rem; line-height: 1.65; }
+.task-examples li { padding-left: 0.25rem; margin-bottom: 1rem; line-height: 1.7; }
 .task-examples li::marker { color: var(--color-primary); }
 .task-examples strong { color: var(--color-text); }
 .scope-note, .field-help { color: var(--color-text-secondary); font-size: 0.875rem; line-height: 1.6; }
-.featured-project { background: var(--color-bg-surface); padding: 3.5rem 0; }
+.featured-project { background: var(--color-bg-surface); padding: 4.5rem 0; }
 .featured-project .services-header { margin-bottom: 2rem; }
+.featured-project .human-ai-grid { align-items: center; }
 .project-details { margin: 0 0 1.5rem; color: var(--color-text-secondary); }
 .project-details summary { cursor: pointer; padding: 0.5rem 0; color: var(--color-primary); }
 .project-details p { margin-top: 0.75rem; }
@@ -763,17 +786,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     border-bottom: 1px solid rgba(77, 208, 225, 0.15);
     position: relative;
     overflow: hidden;
-}
-
-.challenge::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 60%;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
 }
 
 .challenge-inner {
@@ -933,7 +945,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
    ========================================== */
 
 .page-hero {
-    padding: 7rem 0 4rem;
+    padding: 8rem 0 4.5rem;
     background: var(--color-bg-surface);
     border-bottom: 1px solid var(--color-border);
 }
@@ -947,7 +959,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 
 .page-hero .section-heading {
-    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-size: clamp(2rem, 4vw, 3rem);
     margin-bottom: 1rem;
 }
 
@@ -957,6 +969,24 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     line-height: 1.75;
     margin-top: 1rem;
 }
+
+.home-page .page-hero {
+    padding: clamp(8rem, 10vw, 9rem) 0 clamp(3.5rem, 6vw, 5rem);
+}
+
+.home-page .page-hero-content { max-width: 900px; }
+
+.home-page .page-hero .section-heading {
+    max-width: 22ch;
+    font-size: clamp(2rem, 4.6vw, 4rem);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    margin-bottom: 1.75rem;
+}
+
+.home-page .page-hero-content > p { max-width: 65ch; }
+.home-page .page-hero .project-actions { margin-top: 2rem; }
+.page-hero .email-alternative { font-size: 0.9375rem; line-height: 1.7; margin-top: 1.25rem; }
 
 /* ==========================================
    CONTENT SECTIONS (inner pages)
@@ -988,8 +1018,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .scope-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-    margin-top: 2rem;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
 }
 
 .scope-block {
@@ -1000,33 +1030,25 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 
 .scope-block h3 {
-    font-size: 1rem;
-    font-weight: 700;
+    font-size: 1.1875rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
     color: var(--color-text);
-    margin-bottom: 1.25rem;
+    margin-bottom: 1rem;
 }
+
+.scope-block ul { list-style: disc; padding-left: 1.125rem; }
 
 .scope-block li {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.625rem;
-    padding: 0.5rem 0;
-    border-bottom: 1px solid var(--color-border-light);
+    padding: 0.5rem 0 0.5rem 0.25rem;
     color: var(--color-text-secondary);
-    font-size: 0.9375rem;
+    font-size: 1rem;
+    line-height: 1.7;
 }
 
-.scope-block li:last-child {
-    border-bottom: none;
-}
-
-.scope-block li::before {
-    content: '→';
-    color: var(--color-primary);
-    flex-shrink: 0;
-    font-size: 0.85em;
-    margin-top: 0.1em;
-}
+.scope-block li::marker { color: var(--color-primary); }
+.scope-block li:last-child { padding-bottom: 0; }
 
 /* ==========================================
    HOW WE WORK PAGE - PRINCIPLES
@@ -1165,7 +1187,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 
 .footer-brand-tagline {
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     color: var(--color-text-muted);
     line-height: 1.5;
 }
@@ -1177,11 +1199,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 
 .footer-nav-group h4 {
-    font-size: 0.75rem;
+    font-size: 0.875rem;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--color-text-muted);
+    color: var(--color-text);
     margin-bottom: 0.875rem;
 }
 
@@ -1189,7 +1209,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     display: block;
     font-size: 0.875rem;
     color: var(--color-text-secondary);
-    margin-bottom: 0.5rem;
+    padding: 0.375rem 0;
+    margin-bottom: 0.25rem;
 }
 
 .footer-nav-group a:hover {
@@ -1197,7 +1218,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 
 .footer-legal {
-    font-size: 0.8rem;
+    font-size: 0.875rem;
     color: var(--color-text-muted);
     text-align: right;
     line-height: 1.6;
@@ -1280,6 +1301,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     section {
         padding: 3.5rem 0;
     }
+
+    .page-hero { padding: 7.5rem 0 3.5rem; }
+    .project-entry, .featured-project { padding: 3.5rem 0; }
+    .project-entry .starting-offer { padding: 1.5rem; }
 
     /* Nav mobile */
     .nav-links {
@@ -1437,13 +1462,39 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .scope-template dt { font-weight: 600; margin-top: 1.25rem; }
 .scope-template dt:first-child { margin-top: 0; }
 .scope-template dd { color: var(--color-text-secondary); margin: 0.375rem 0 0; line-height: 1.75; }
-.service-faq { border-bottom: 1px solid var(--color-border); padding: 1.25rem 0; }
-.service-faq summary { font-weight: 600; line-height: 1.6; cursor: pointer; }
+.service-faq { border-bottom: 1px solid var(--color-border); padding: 1rem 0; }
+.service-faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 44px;
+    font-weight: 600;
+    line-height: 1.6;
+    cursor: pointer;
+    list-style: none;
+    transition: color var(--transition);
+}
+.service-faq summary::-webkit-details-marker { display: none; }
+.service-faq summary::after {
+    content: '';
+    flex: 0 0 0.5rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-right: 0.25rem;
+    border-right: 1.5px solid var(--color-primary);
+    border-bottom: 1.5px solid var(--color-primary);
+    transform: rotate(45deg);
+    transition: transform var(--transition);
+}
+.service-faq[open] summary::after { transform: rotate(225deg); }
+.service-faq summary:hover, .service-faq[open] summary { color: var(--color-primary); }
 .service-faq p { margin: 1rem 0 0; }
 .faq-cta { margin-top: 2rem; }
 .faq-cta h3 { margin: 0; }
 .resource-links { list-style: none; padding: 0; }
-.resource-links li + li { margin-top: 1.5rem; }
-.resource-links a { font-weight: 600; line-height: 1.7; }
-.resource-links p { margin-top: 0.5rem; }
+.resource-links li { padding: 1.5rem 0; border-top: 1px solid var(--color-border); }
+.resource-links li:last-child { padding-bottom: 0; }
+.resource-links a { font-size: 1.0625rem; font-weight: 600; line-height: 1.7; }
+.resource-links p { margin: 0.5rem 0 0; }
 @media (max-width: 600px) { .scope-grid { grid-template-columns: 1fr; } .scope-block { padding: 1.5rem; } }

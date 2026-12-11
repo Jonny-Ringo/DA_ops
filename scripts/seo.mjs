@@ -15,6 +15,11 @@ export const pages = {
     title: 'About DA Operations | Technical & Operational Experience',
     description: 'Meet Jon Williams, Founder and CEO of DA Operations. Experience in technical support, developer onboarding, and operations for communities exceeding 80,000 members.',
   },
+  'TaxPrep/index.html': {
+    path: 'TaxPrep/', name: 'Tax Prep', type: 'WebPage',
+    title: '$50 Crypto Wallet Checkup for Tax Season | DA Operations',
+    description: 'Filing your own crypto taxes? Book a $50 one-on-one wallet checkup with Jon Williams for help with trackers, transaction history, and understanding your P&L.',
+  },
   'discord-community-management-scope/index.html': {
     path: 'discord-community-management-scope/', name: 'Discord Community Management Guide', type: 'WebPage', article: true,
     title: 'Discord Community Management: Setup & Support | DA Ops.',

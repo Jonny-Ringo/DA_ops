@@ -45,6 +45,28 @@ async function setup(page, options = {}) {
   return { events, errors }
 }
 
+test('seasonal checkups track page visits and booking intent with campaign context', async ({ page, context }) => {
+  const { events, errors } = await setup(page)
+  await context.route('https://calendly.com/**', route => route.fulfill({ contentType: 'text/html', body: '<h1>Appointment page test</h1>' }))
+  await page.goto('/TaxPrep/?utm_source=discord&utm_campaign=tax_season&wallet=private')
+  await expect.poll(() => events.some(e => e.type === 'page_view' && e.page === '/TaxPrep')).toBe(true)
+  const popupPromise = page.waitForEvent('popup')
+  await page.getByRole('link', { name: 'Book a Tax Prep Consultation', exact: true }).click()
+  const popup = await popupPromise
+  await expect(popup).toHaveURL('https://calendly.com/jonkwilliams/30min')
+  await expect.poll(() => events.some(e => e.type === 'booking_click' && e.detail === 'service:tax-prep')).toBe(true)
+  expect(events.every(e => e.source === 'discord' && e.campaign === 'tax_season')).toBe(true)
+  expect(JSON.stringify(events)).not.toMatch(/private|wallet=/)
+  expect(errors).toEqual([])
+  await popup.close()
+  await page.goto('/analytics/')
+  await page.locator('#landing').selectOption('/TaxPrep/')
+  await page.locator('#source').fill('Discord')
+  await page.getByRole('button', { name: 'Create link', exact: true }).click()
+  await expect(page.locator('#campaign-url')).toHaveValue('https://daops.net/TaxPrep/?utm_source=discord&utm_medium=social')
+  await expect(page.locator('#destination option[value="snapshot"]')).toHaveJSProperty('disabled', true)
+})
+
 test('Calendly clicks retain campaign and service context without claiming a booking', async ({ page, context }) => {
   const { events, errors } = await setup(page)
   await context.route('https://calendly.com/**', route => route.fulfill({ contentType: 'text/html', body: '<h1>Appointment page test</h1>' }))
@@ -221,7 +243,7 @@ test('share links work with only a source and reject unusable labels without sta
 
 test('all content pages track, scroll and engagement record, privacy page does not track', async ({ page }) => {
   const { events, errors } = await setup(page)
-  for (const path of ['/', '/about/', '/discord-community-management-scope/', '/technical-support-escalation/']) {
+  for (const path of ['/', '/about/', '/TaxPrep/', '/discord-community-management-scope/', '/technical-support-escalation/']) {
     await page.goto(path)
     await expect.poll(() => events.some(e => e.type === 'page_view' && e.page === (path.replace(/\/$/, '') || '/'))).toBe(true)
   }

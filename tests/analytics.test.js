@@ -15,7 +15,7 @@ test('canonical pages strip manifest IDs, reject arbitrary paths and never inclu
   assert.equal(pageName('/contact/'), '/contact')
   assert.equal(pageName('/contact/index.html'), '/contact')
   assert.equal(pageName('/' + 'a'.repeat(43) + '/contact/'), '/contact')
-  for (const page of ['contact', 'community-management', 'the-eye', 'discord-community-management-scope', 'technical-support-escalation']) {
+  for (const page of ['TaxPrep', 'contact', 'community-management', 'the-eye', 'discord-community-management-scope', 'technical-support-escalation']) {
     assert.equal(pageName('/' + page + '.html'), '/' + page)
     assert.equal(pageName('/' + page + '/'), '/' + page)
     assert.equal(pageName('/' + page + '/index.html'), '/' + page)

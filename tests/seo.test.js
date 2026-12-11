@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 
 const root = new URL('../dist/', import.meta.url)
-const files = ['index.html', 'about/index.html', 'discord-community-management-scope/index.html', 'technical-support-escalation/index.html', 'privacy/index.html', 'analytics/index.html']
+const files = ['index.html', 'about/index.html', 'TaxPrep/index.html', 'discord-community-management-scope/index.html', 'technical-support-escalation/index.html', 'privacy/index.html', 'analytics/index.html']
 const htmls = await Promise.all(files.map(file => readFile(new URL(file, root), 'utf8')))
 const decode = value => value.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
 

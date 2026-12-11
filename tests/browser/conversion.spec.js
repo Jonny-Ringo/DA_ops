@@ -42,7 +42,7 @@ test('navigation anchors respect the header, active state, Escape, and keyboard 
   }
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/')
-  await expect(page.locator('#nav-links a')).toHaveText(['Home', 'Services', 'About'])
+  await expect(page.locator('#nav-links a')).toHaveText(['Home', 'Services', 'About', 'Tax Prep'])
   const serviceLink = page.locator('#nav-links').getByRole('link', { name: 'Services', exact: true })
   await serviceLink.focus()
   await page.keyboard.press('Enter')
@@ -58,4 +58,19 @@ test('booking remains usable when scripts are blocked and on a short mobile view
   await page.locator('.page-hero .project-actions a').scrollIntoViewIfNeeded()
   await expect(page.locator('.page-hero .project-actions a')).toBeInViewport()
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+})
+
+test('seasonal navigation opens the checkup page on desktop and mobile', async ({ page }) => {
+  for (const width of [1440, 390, 320]) {
+    await page.setViewportSize({ width, height: 844 })
+    await page.goto('/about/')
+    if (width < 1200) await page.getByRole('button', { name: 'Toggle navigation' }).click()
+    const link = page.locator('#nav-links').getByRole('link', { name: 'Tax Prep', exact: true })
+    await expect(link.locator('.nav-seasonal-badge')).toBeVisible()
+    await link.click()
+    await expect(page).toHaveURL(`${origin}/TaxPrep/`)
+    await expect(page.locator('#nav-links [aria-current="page"]')).toHaveText('Tax Prep')
+    await expect(page.getByRole('link', { name: 'Book a Tax Prep Consultation', exact: true })).toBeInViewport()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  }
 })

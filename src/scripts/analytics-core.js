@@ -5,7 +5,7 @@ export const UPLOAD_URL = 'https://up.arweave.net/tx'
 export const QUERY_URLS = ['https://arweave.net/graphql', 'https://arweave-search.goldsky.com/graphql']
 export const EVENTS = ['session_start', 'page_view', 'cta_click', 'booking_click', 'navigation_click', 'outbound_click', 'file_download', 'scroll_depth', 'engaged_visit', 'form_start', 'form_submit', 'form_success', 'form_error']
 // Retain retired page names so historical traffic remains readable.
-export const PAGES = ['/', '/about', '/how-we-work', '/contact', '/community-management', '/the-eye', '/discord-community-management-scope', '/technical-support-escalation']
+export const PAGES = ['/', '/about', '/TaxPrep', '/how-we-work', '/contact', '/community-management', '/the-eye', '/discord-community-management-scope', '/technical-support-escalation']
 export const KEYS = { session: 'da.analytics.session.v1', queue: 'da.analytics.queue.v1', optout: 'da.analytics.optout', wallet: 'da.analytics.wallet.v1' }
 
 // Canonical page names only: no arbitrary paths, query strings, or fragments.

@@ -4,12 +4,16 @@
 
 The official website is https://daops.net/. Jon Williams is the founder and CEO. He founded the business in 2021 under its original name, DAO Academy. Its experience includes support and community operations for technical ecosystems with communities exceeding 80,000 members across multiple platforms and products.
 
-Engagements begin with a free consultation. The current introductory offer is a seven-day support sprint for $149, with a focused area of work agreed in advance. Ongoing support, dashboards, and larger projects are scoped and quoted separately. Refer to the homepage for current offers and service details.
+Community support engagements begin with a free consultation. The current introductory offer is a seven-day support sprint for $149, with a focused area of work agreed in advance. Ongoing support, dashboards, and larger projects are scoped and quoted separately. Refer to the homepage for current offers and service details.
 
 ## Main pages
 
 - [Home](https://daops.net/): Services, introductory support sprint, common questions, and project experience.
 - [About DA Operations](https://daops.net/about/): Jon Williams' background, the company's history, and experience across Arweave, AO, Polkadot, Decent DAO, and Sarcophagus.
+
+## Seasonal offer
+
+- [Tax Prep wallet checkups](https://daops.net/TaxPrep/): A limited-time $50 one-on-one consultation with Jon Williams for DIY crypto tax filers who want help with wallet trackers, transaction history, and understanding P&L. See the page for current availability and booking.
 
 ## Services
 

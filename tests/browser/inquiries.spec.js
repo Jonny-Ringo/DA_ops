@@ -12,7 +12,7 @@ test('service inquiries, page links, and layouts work across desktop and mobile'
   const links = new Set()
   for (const width of [1440, 1280, 1100, 1024, 768, 430, 390, 360, 320]) {
     await page.setViewportSize({ width, height: 900 })
-    for (const path of ['/', '/about/', '/discord-community-management-scope/', '/technical-support-escalation/']) {
+    for (const path of ['/', '/about/', '/TaxPrep/', '/discord-community-management-scope/', '/technical-support-escalation/']) {
       await page.goto(path)
       await expect(page.locator('main h1')).toHaveCount(1)
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${path} at ${width}px`).toBe(true)

@@ -279,6 +279,21 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     flex-shrink: 0;
 }
 
+.nav-links .nav-seasonal { padding-right: 1.5rem; }
+.nav-seasonal-label { position: relative; display: inline-block; }
+.nav-seasonal-badge {
+    position: absolute;
+    top: -0.4rem;
+    right: -0.9rem;
+    display: grid;
+    place-items: center;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    color: var(--color-bg);
+    background: var(--color-primary);
+}
+
 .nav-cta {
     display: inline-flex;
     align-items: center;
@@ -987,6 +1002,16 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .home-page .page-hero-content > p { max-width: 65ch; }
 .home-page .page-hero .project-actions { margin-top: 2rem; }
 .page-hero .email-alternative { font-size: 0.9375rem; line-height: 1.7; margin-top: 1.25rem; }
+
+.tax-prep-hero .tax-prep-offer { margin-top: 1.5rem; }
+.tax-prep-offer strong { color: var(--color-text); }
+.tax-prep-hero .btn { white-space: normal; text-align: center; }
+.tax-prep-topics { margin-top: 1.5rem; }
+.tax-prep-topics > div { padding: 1.5rem 0; border-bottom: 1px solid var(--color-border); }
+.tax-prep-topics > div:first-child { padding-top: 0; }
+.tax-prep-topics dt { font-size: 1.125rem; font-weight: 600; margin-bottom: 0.5rem; }
+.tax-prep-topics dd, .tax-prep-close { color: var(--color-text-secondary); }
+.tax-prep-close { margin-top: 2rem; }
 
 /* ==========================================
    CONTENT SECTIONS (inner pages)
